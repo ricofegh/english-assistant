@@ -1,0 +1,49 @@
+name: EnglishAssistant
+options:
+  bundleIdPrefix: com.ricofegh
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  EnglishAssistant:
+    type: application
+    platform: iOS
+    sources: [EnglishAssistant]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ricofegh.EnglishAssistant
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: English Coach
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Listens while you talk so it can point out mistakes and suggest better wording.
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: Turns your speech into text on the device so it can be analyzed.
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: YES
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: DX49XQGQ5M
+  EnglishAssistantTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [EnglishAssistantTests]
+    dependencies:
+      - target: EnglishAssistant
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.ricofegh.EnglishAssistantTests
+schemes:
+  EnglishAssistant:
+    build:
+      targets:
+        EnglishAssistant: all
+        EnglishAssistantTests: [test]
+    test:
+      targets: [EnglishAssistantTests]
